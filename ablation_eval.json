@@ -1,0 +1,22 @@
+{
+  "large": {
+    "mode": "large",
+    "params_k": 937.762,
+    "R2": 0.7348,
+    "MAE": 12.848,
+    "RMSE": 19.3834,
+    "norm_miss_MSE": 0.011307,
+    "night_violation": 0.0,
+    "over_capacity": 0.0
+  },
+  "stride24": {
+    "mode": "stride24",
+    "params_k": 144.298,
+    "R2": 0.8634,
+    "MAE": 9.6275,
+    "RMSE": 13.9103,
+    "norm_miss_MSE": 0.005835,
+    "night_violation": 0.0,
+    "over_capacity": 0.0
+  }
+}

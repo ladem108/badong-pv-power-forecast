@@ -1,0 +1,5 @@
+model,mode,MAE,RMSE,R2,night_violation,over_capacity,rate_violation,params_k,train_sec
+linear,impute,17.5476,25.8594,0.5762,0.0,0.0,0.07252,0.0,0.0
+linear,rpv,17.8901,25.9176,0.5568,0.0,1e-05,0.07561,0.0,0.0
+mlp,impute,17.1804,25.6456,0.5832,0.0,0.0,0.06779,0.0,0.0
+mlp,rpv,17.7294,25.8933,0.5576,0.0,3e-05,0.07034,0.0,0.0

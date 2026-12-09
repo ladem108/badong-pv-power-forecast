@@ -1,0 +1,64 @@
+seed: 42
+device: cuda
+dtype: float32
+
+data:
+  source: bacong
+  synthetic:
+    n_pv: 110
+    n_days: 90
+    freq_min: 15
+    latitude: 30.0
+    capacity_range_kw: [5.0, 30.0]
+    cloud_noise: 0.35
+    seed: 42
+  bacong:
+    csv_path: data/bacong_pv_clean_s2.csv
+    time_col: timestamp
+    id_col: pv_id
+    power_col: power_kw
+    irradiance_col: irradiance_wm2
+    temp_col: temp_c
+    capacity_col: capacity_kw
+    tz: Asia/Shanghai
+
+missing:
+  mode: mixed
+  random_point_rate: 0.10
+  block_lengths_min: [120, 360]
+  block_per_day: 1
+
+model:
+  type: lightweight_pc_dae
+  seq_len: 96
+  hidden_dim: 32
+  latent_dim: 32
+  rpv_budget: 12
+  depthwise_separable: true
+  physics_constraint: false
+  rpv_train_mix: 1.0
+  pmax_factor: 1.05
+  night_power_tol_kw: 0.02
+  soft_rate_max_kw_per_step: 15.0
+  lambda_hard: 1.0
+  lambda_soft_rate: 1.0
+  lambda_soft_mono: 0.5
+  lambda_sparsity: 0.01
+
+train:
+  epochs: 800
+  batch_size: 32
+  lr: 3.0e-3
+  weight_decay: 1.0e-5
+  val_split: 0.15
+  log_every: 20
+  ckpt_path: checkpoints/clean_s2_best.pt
+
+sliding_window:
+  window_len: 96
+  stride: 12
+  context_len: 48
+
+output:
+  fig_dir: figures
+  log_dir: logs

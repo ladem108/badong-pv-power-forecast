@@ -1,0 +1,5 @@
+model,mode,MAE,RMSE,R2,night_violation,over_capacity,rate_violation,params_k,train_sec
+bilstm,impute,16.7452,23.5197,0.6495,0.0,0.0,0.16213,151.4,365.2
+bilstm,rpv,13.11,20.6416,0.7189,0.0,0.0,0.05393,151.4,365.2
+transformer,impute,19.2694,27.5313,0.5197,0.0,0.0,0.1733,71.5,866.6
+transformer,rpv,14.6033,21.8934,0.6838,0.0,0.0,0.06437,71.5,866.6

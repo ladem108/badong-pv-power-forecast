@@ -1,0 +1,2 @@
+mode,setting,seed,MAE,RMSE,R2,night_violation,over_capacity,rate_violation,params_k,train_sec
+random_point,0.1,0,23.7116,36.9112,0.1174,0.0,0.0,0.18038,144.3,1.3
